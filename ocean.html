@@ -1,0 +1,1552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCEANVERSE | Discover The Deep</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root {
+    --cyan:#50f5ff;
+    --blue:#008cff;
+    --dark:#001322;
+    --glass:rgba(255,255,255,.08);
+}
+
+body {
+    font-family:'Outfit',sans-serif;
+    background:var(--dark);
+    color:white;
+    overflow-x:hidden;
+}
+
+a {text-decoration:none;color:inherit;}
+
+::selection {
+    background:var(--cyan);
+    color:#001322;
+}
+
+/* LOADING SCREEN */
+
+.loader {
+    position:fixed;
+    inset:0;
+    background:#001322;
+    z-index:5000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    transition:opacity .7s, visibility .7s;
+}
+
+.loader.hide {
+    opacity:0;
+    visibility:hidden;
+}
+
+.loader-icon {
+    font-size:65px;
+    color:var(--cyan);
+    animation:loaderFloat 1.5s infinite ease-in-out;
+}
+
+.loader h2 {
+    margin-top:20px;
+    letter-spacing:6px;
+    font-size:18px;
+}
+
+.loader p {
+    color:#83b5c9;
+    margin-top:10px;
+    font-size:12px;
+    letter-spacing:3px;
+}
+
+@keyframes loaderFloat {
+    50% {transform:translateY(-20px) rotate(10deg);}
+}
+
+/* NAVIGATION */
+
+nav {
+    position:fixed;
+    top:18px;
+    left:5%;
+    width:90%;
+    padding:15px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(0,20,40,.7);
+    backdrop-filter:blur(20px);
+    border:1px solid #ffffff22;
+    border-radius:50px;
+    z-index:1000;
+    transition:.4s;
+}
+
+.logo {
+    font-size:23px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.logo span {color:var(--cyan);}
+
+nav ul {
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+nav ul a {
+    font-size:13px;
+    color:#d7e9f3;
+    transition:.3s;
+}
+
+nav ul a:hover {color:var(--cyan);}
+
+.nav-button {
+    background:var(--cyan);
+    color:#001322;
+    padding:11px 20px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.menu {
+    display:none;
+    font-size:23px;
+    cursor:pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:130px 10% 100px;
+    position:relative;
+    overflow:hidden;
+    background:
+    linear-gradient(90deg,#001322e8 0%,#00132255 70%),
+    linear-gradient(0deg,#001322 0%,transparent 45%),
+    url('https://images.unsplash.com/photo-1530053969600-caed2596d242?w=2000') center/cover;
+    background-position:center;
+}
+
+.hero-content {
+    max-width:760px;
+    position:relative;
+    z-index:10;
+    animation:heroEnter 1.5s ease both;
+}
+
+.hero-tag {
+    display:inline-block;
+    padding:10px 18px;
+    border:1px solid #50f5ff66;
+    background:#50f5ff13;
+    color:var(--cyan);
+    letter-spacing:3px;
+    font-size:11px;
+    border-radius:30px;
+    margin-bottom:25px;
+}
+
+.hero h1 {
+    font-size:clamp(60px,9vw,115px);
+    font-weight:800;
+    line-height:.95;
+    letter-spacing:-4px;
+}
+
+.gradient-text {
+    background:linear-gradient(90deg,#50f5ff,#008cff,#a1ffff);
+    background-size:200%;
+    color:transparent;
+    background-clip:text;
+    -webkit-background-clip:text;
+    animation:gradientMove 4s linear infinite;
+}
+
+.hero-content p {
+    max-width:560px;
+    color:#d1e5ef;
+    line-height:1.9;
+    margin:28px 0;
+    font-size:16px;
+}
+
+.hero-buttons {
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 28px;
+    border-radius:40px;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    border:none;
+    cursor:pointer;
+    transition:.35s;
+}
+
+.btn-primary {
+    background:var(--cyan);
+    color:#001322;
+}
+
+.btn-outline {
+    border:1px solid #ffffff66;
+    background:#ffffff10;
+    color:white;
+}
+
+.btn:hover {
+    transform:translateY(-5px);
+    box-shadow:0 10px 30px #00dfff44;
+}
+
+.hero-bottom {
+    position:absolute;
+    right:10%;
+    bottom:40px;
+    letter-spacing:3px;
+    font-size:11px;
+    color:#d2e5f0;
+}
+
+.hero-bottom span {
+    display:inline-block;
+    width:45px;
+    height:1px;
+    background:var(--cyan);
+    vertical-align:middle;
+    margin-right:10px;
+}
+
+@keyframes heroEnter {
+    from {
+        opacity:0;
+        transform:translateY(60px);
+        filter:blur(10px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+        filter:blur(0);
+    }
+}
+
+@keyframes gradientMove {
+    to {background-position:200% center;}
+}
+
+/* UNDERWATER ANIMATIONS */
+
+.bubble {
+    position:fixed;
+    bottom:-40px;
+    border:1px solid #a4faff99;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:4;
+    animation:bubbleRise linear forwards;
+}
+
+@keyframes bubbleRise {
+    0% {transform:translateY(0) translateX(0);opacity:0;}
+    10% {opacity:.8;}
+    50% {transform:translateY(-50vh) translateX(25px);}
+    100% {transform:translateY(-110vh) translateX(-30px);opacity:0;}
+}
+
+.fish {
+    position:fixed;
+    z-index:3;
+    pointer-events:none;
+    opacity:.7;
+    font-size:27px;
+    animation:swim linear infinite;
+}
+
+.fish1 {top:25%;animation-duration:28s;}
+.fish2 {top:55%;animation-duration:36s;animation-delay:-12s;font-size:20px;}
+.fish3 {top:75%;animation-duration:42s;animation-delay:-22s;font-size:17px;}
+
+@keyframes swim {
+    0% {transform:translateX(-100px) scaleX(1);}
+    49% {transform:translateX(110vw) scaleX(1);}
+    50% {transform:translateX(110vw) scaleX(-1);}
+    100% {transform:translateX(-100px) scaleX(-1);}
+}
+
+.jellyfish {
+    position:fixed;
+    right:5%;
+    bottom:15%;
+    font-size:65px;
+    opacity:.45;
+    pointer-events:none;
+    z-index:3;
+    filter:drop-shadow(0 0 20px #50f5ff);
+    animation:jellyFloat 5s ease-in-out infinite;
+}
+
+@keyframes jellyFloat {
+    0%,100% {transform:translateY(0) rotate(-8deg);}
+    50% {transform:translateY(-45px) rotate(8deg);}
+}
+
+.cursor-glow {
+    position:fixed;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:radial-gradient(circle,#00e5ff18,transparent 70%);
+    pointer-events:none;
+    z-index:2;
+    transform:translate(-50%,-50%);
+}
+
+/* SECTION COMMON */
+
+section {padding:110px 9%;}
+
+.section-heading {
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-heading small {
+    color:var(--cyan);
+    letter-spacing:5px;
+    font-size:12px;
+}
+
+.section-heading h2 {
+    font-size:clamp(32px,5vw,53px);
+    margin-top:15px;
+}
+
+.section-heading p {
+    margin-top:15px;
+    color:#a9c5d5;
+    line-height:1.8;
+}
+
+/* ABOUT */
+
+.about {
+    background:linear-gradient(180deg,#001322,#032943);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:65px;
+    align-items:center;
+}
+
+.about-image {
+    position:relative;
+    overflow:visible;
+}
+
+.about-image img {
+    width:100%;
+    height:460px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 20px 70px #0008;
+    transition:.5s;
+}
+
+.about-image:hover img {transform:scale(1.02);}
+
+.image-label {
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    background:#001d35cc;
+    backdrop-filter:blur(15px);
+    border:1px solid #ffffff33;
+    padding:15px 22px;
+    border-radius:14px;
+}
+
+.image-label strong {
+    display:block;
+    color:var(--cyan);
+    font-size:28px;
+}
+
+.about-text small {
+    color:var(--cyan);
+    letter-spacing:4px;
+}
+
+.about-text h2 {
+    font-size:43px;
+    line-height:1.2;
+    margin:20px 0;
+}
+
+.about-text p {
+    color:#aac5d5;
+    line-height:2;
+    margin-bottom:17px;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:30px;
+}
+
+.stat {
+    text-align:center;
+    padding:20px 8px;
+    background:var(--glass);
+    border:1px solid #ffffff19;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.stat:hover {
+    transform:translateY(-8px);
+    background:#50f5ff20;
+}
+
+.stat h3 {
+    font-size:27px;
+    color:var(--cyan);
+}
+
+.stat p {
+    font-size:11px;
+    margin:5px 0 0;
+    line-height:1.4;
+}
+
+/* MARINE ANIMALS */
+
+.animals {background:#001322;}
+
+.animal-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.animal-card {
+    height:380px;
+    position:relative;
+    overflow:hidden;
+    border-radius:22px;
+    border:1px solid #ffffff18;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    transition:transform .15s,box-shadow .3s;
+}
+
+.animal-card img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.8s;
+}
+
+.animal-card::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent 20%,#00101eeb);
+}
+
+.animal-card:hover img {transform:scale(1.13);}
+
+.animal-card:hover {
+    box-shadow:0 0 30px #00dfff44;
+}
+
+.animal-info {
+    position:absolute;
+    bottom:0;
+    padding:24px;
+    z-index:2;
+}
+
+.animal-info small {
+    color:var(--cyan);
+    letter-spacing:3px;
+    font-size:10px;
+}
+
+.animal-info h3 {
+    font-size:25px;
+    margin:9px 0;
+}
+
+.animal-info p {
+    font-size:13px;
+    color:#d0e4ee;
+    line-height:1.7;
+}
+
+.animal-info button {
+    margin-top:13px;
+    background:none;
+    border:none;
+    color:var(--cyan);
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* OCEAN ZONES */
+
+.zones {
+    background:
+    linear-gradient(#00182bdd,#001322ee),
+    url('https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=1800') center/cover fixed;
+}
+
+.zone-container {
+    max-width:850px;
+    margin:auto;
+}
+
+.zone {
+    display:flex;
+    align-items:center;
+    gap:25px;
+    margin-bottom:18px;
+    padding:25px;
+    background:#ffffff0d;
+    border:1px solid #ffffff20;
+    border-radius:18px;
+    backdrop-filter:blur(15px);
+    transition:.4s;
+}
+
+.zone:hover {
+    transform:translateX(10px);
+    border-color:var(--cyan);
+    background:#00dfff16;
+}
+
+.zone-icon {
+    min-width:55px;
+    height:55px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:#00dfff20;
+    color:var(--cyan);
+    font-size:23px;
+    animation:iconFloat 3s infinite ease-in-out;
+}
+
+@keyframes iconFloat {
+    50% {transform:translateY(-8px);}
+}
+
+.zone h3 {
+    color:var(--cyan);
+    margin-bottom:7px;
+}
+
+.zone p {
+    color:#c2d7e5;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.zone-depth {
+    font-size:11px;
+    letter-spacing:2px;
+    color:#8daebd;
+    margin-top:8px;
+}
+
+/* FACTS */
+
+.facts {
+    background:linear-gradient(135deg,#003e60,#001b34);
+    text-align:center;
+}
+
+.fact-card {
+    max-width:850px;
+    margin:auto;
+    padding:55px 30px;
+    background:#ffffff0d;
+    border:1px solid #50f5ff55;
+    border-radius:25px;
+    box-shadow:0 20px 60px #0004;
+}
+
+.fact-icon {
+    font-size:50px;
+    margin-bottom:20px;
+    animation:factFloat 3s infinite ease-in-out;
+}
+
+@keyframes factFloat {
+    50% {transform:translateY(-12px) rotate(8deg);}
+}
+
+.fact-card h3 {
+    font-size:28px;
+    color:var(--cyan);
+    margin-bottom:20px;
+}
+
+.fact-card p {
+    min-height:75px;
+    font-size:19px;
+    color:#e0edf5;
+    line-height:1.8;
+}
+
+.fact-card button {margin-top:25px;}
+
+/* CONSERVATION */
+
+.save {
+    text-align:center;
+    background:
+    linear-gradient(#001322dd,#001322ed),
+    url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1800') center/cover;
+}
+
+.save h2 {
+    font-size:clamp(35px,6vw,60px);
+    margin:20px 0;
+}
+
+.save h2 span {color:var(--cyan);}
+
+.save p {
+    max-width:750px;
+    color:#c0d6e4;
+    margin:0 auto 30px;
+    line-height:2;
+}
+
+/* FOOTER */
+
+footer {
+    padding:55px 8% 25px;
+    background:#000e19;
+    border-top:1px solid #ffffff15;
+}
+
+.footer-content {
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-bottom:35px;
+}
+
+.footer-content p {
+    color:#91adbf;
+    margin-top:12px;
+    font-size:14px;
+}
+
+.socials {
+    display:flex;
+    gap:12px;
+    margin-top:15px;
+}
+
+.socials a {
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border:1px solid #ffffff33;
+    border-radius:50%;
+    color:var(--cyan);
+    transition:.3s;
+}
+
+.socials a:hover {
+    background:var(--cyan);
+    color:#001322;
+    transform:translateY(-5px);
+}
+
+.copyright {
+    border-top:1px solid #ffffff15;
+    padding-top:20px;
+    text-align:center;
+    color:#7895a8;
+    font-size:12px;
+}
+
+/* MODAL */
+
+.modal {
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:#000c;
+    backdrop-filter:blur(12px);
+    z-index:3000;
+    padding:20px;
+}
+
+.modal.active {display:flex;}
+
+.modal-content {
+    position:relative;
+    max-width:500px;
+    width:100%;
+    padding:40px;
+    border-radius:22px;
+    background:#052b43;
+    border:1px solid #50f5ff66;
+    text-align:center;
+    animation:modalEnter .4s ease;
+}
+
+@keyframes modalEnter {
+    from {opacity:0;transform:scale(.7) translateY(30px);}
+    to {opacity:1;transform:scale(1) translateY(0);}
+}
+
+.modal-content h2 {
+    color:var(--cyan);
+    margin:15px 0;
+}
+
+.modal-content p {
+    color:#d1e3ee;
+    line-height:1.8;
+}
+
+.close {
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:27px;
+    cursor:pointer;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity:0;
+    transform:translateY(45px);
+    transition:opacity .9s ease,transform .9s ease;
+}
+
+.reveal.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* WAVE */
+
+.wave-container {
+    height:100px;
+    position:relative;
+    overflow:hidden;
+    background:#001322;
+}
+
+.wave {
+    position:absolute;
+    width:200%;
+    height:100%;
+    left:0;
+    top:0;
+    animation:waveMove 12s linear infinite;
+}
+
+.wave.second {
+    animation-duration:18s;
+    animation-direction:reverse;
+    opacity:.45;
+}
+
+@keyframes waveMove {
+    from {transform:translateX(0);}
+    to {transform:translateX(-50%);}
+}
+
+/* PARTICLES */
+
+.particle {
+    position:fixed;
+    width:4px;
+    height:4px;
+    background:#8ffaff;
+    border-radius:50%;
+    box-shadow:0 0 10px #50f5ff;
+    pointer-events:none;
+    z-index:3;
+    animation:particleMove 8s linear forwards;
+}
+
+@keyframes particleMove {
+    0% {opacity:0;transform:translateY(0) scale(.5);}
+    20% {opacity:.8;}
+    100% {opacity:0;transform:translateY(-300px) scale(1.5);}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    nav ul {
+        display:none;
+        position:absolute;
+        top:75px;
+        left:0;
+        width:100%;
+        background:#001d35;
+        padding:25px;
+        border-radius:20px;
+        flex-direction:column;
+        text-align:center;
+    }
+
+    nav ul.active {display:flex;}
+    .nav-button {display:none;}
+    .menu {display:block;}
+    .about {grid-template-columns:1fr;}
+    .animal-grid {grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:600px) {
+    nav {padding:14px 20px;}
+    .logo {font-size:19px;}
+    section {padding:80px 6%;}
+    .hero {padding-left:7%;}
+    .hero h1 {letter-spacing:-2px;}
+    .hero-content p {font-size:14px;}
+    .animal-grid {grid-template-columns:1fr;}
+    .animal-card {height:350px;}
+    .stats {grid-template-columns:1fr;}
+    .about-text h2 {font-size:34px;}
+    .zone {align-items:flex-start;padding:18px;}
+    .fact-card {padding:35px 20px;}
+    .fact-card p {font-size:16px;}
+    .hero-bottom {display:none;}
+    .jellyfish {font-size:40px;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+
+<div class="loader" id="loader">
+    <div class="loader-icon"><i class="fas fa-water"></i></div>
+    <h2>OCEANVERSE</h2>
+    <p>DIVING INTO THE UNKNOWN...</p>
+</div>
+
+<!-- ANIMATED UNDERWATER ELEMENTS -->
+
+<div class="fish fish1">🐠</div>
+<div class="fish fish2">🐟</div>
+<div class="fish fish3">🐠</div>
+<div class="jellyfish">🪼</div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAVIGATION -->
+
+<nav id="navbar">
+    <div class="logo">OCEAN<span>VERSE.</span></div>
+
+    <ul id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Discover</a></li>
+        <li><a href="#animals">Marine Life</a></li>
+        <li><a href="#zones">Ocean Zones</a></li>
+        <li><a href="#facts">Explore</a></li>
+    </ul>
+
+    <a href="#save" class="nav-button">Protect Ocean <i class="fas fa-arrow-right"></i></a>
+
+    <div class="menu" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            <i class="fas fa-water"></i>
+            THE WORLD BENEATH THE WAVES
+        </div>
+
+        <h1>
+            INTO THE<br>
+            <span class="gradient-text">BLUE.</span>
+        </h1>
+
+        <p>
+            A mysterious world of extraordinary creatures,
+            hidden ecosystems and endless discoveries.
+            Dive deep into the beauty of our oceans and
+            experience life beneath the surface.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#animals" class="btn btn-primary">
+                Explore Ocean <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+                Discover More <i class="fas fa-play"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-bottom">
+        <span></span> SCROLL TO EXPLORE
+    </div>
+
+</header>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1000" alt="Ocean waves">
+
+        <div class="image-label">
+            <strong>71%</strong>
+            <span>Earth covered by water</span>
+        </div>
+    </div>
+
+    <div class="about-text reveal">
+
+        <small>01 — DISCOVER THE OCEAN</small>
+
+        <h2>A WORLD FULL OF <span style="color:#50f5ff">WONDERS.</span></h2>
+
+        <p>
+            Beneath the endless blue lies one of the most
+            fascinating environments on our planet.
+            The ocean is home to millions of living organisms,
+            from microscopic plankton to giant whales.
+        </p>
+
+        <p>
+            It regulates Earth's climate, supports biodiversity
+            and provides essential resources for life.
+            Yet much of its underwater world remains unexplored.
+        </p>
+
+        <div class="stats">
+            <div class="stat">
+                <h3>71%</h3>
+                <p>Earth's surface</p>
+            </div>
+
+            <div class="stat">
+                <h3>5</h3>
+                <p>Major oceans</p>
+            </div>
+
+            <div class="stat">
+                <h3>200K+</h3>
+                <p>Known marine species</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MARINE LIFE -->
+
+<section class="animals" id="animals">
+
+    <div class="section-heading reveal">
+        <small>02 — MEET THE CREATURES</small>
+        <h2>THE KINGDOM <span style="color:#50f5ff">UNDERWATER.</span></h2>
+        <p>Explore the incredible creatures that make the ocean alive.</p>
+    </div>
+
+    <div class="animal-grid">
+
+        <div class="animal-card reveal" onclick="showAnimal('Great White Shark','A powerful apex predator with specialised senses. Sharks help maintain the balance of marine ecosystems.')">
+            <img src="https://images.unsplash.com/photo-1560275619-4662e36fa65c?w=800" alt="Shark">
+            <div class="animal-info">
+                <small>APEX PREDATOR</small>
+                <h3>Great White Shark</h3>
+                <p>Powerful, mysterious and essential to ocean balance.</p>
+                <button>Explore Species <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="animal-card reveal" onclick="showAnimal('Dolphins','Dolphins are intelligent and social marine mammals. They use echolocation to navigate and locate food.')">
+            <img src="https://images.unsplash.com/photo-1607153333879-c174d265f1d2?w=800" alt="Dolphin">
+            <div class="animal-info">
+                <small>INTELLIGENT MAMMAL</small>
+                <h3>Dolphins</h3>
+                <p>Playful marine mammals with amazing intelligence.</p>
+                <button>Explore Species <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="animal-card reveal" onclick="showAnimal('Sea Turtles','Sea turtles are ancient reptiles that migrate across oceans. They help maintain healthy marine habitats.')">
+            <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=800" alt="Sea turtle">
+            <div class="animal-info">
+                <small>ANCIENT TRAVELLER</small>
+                <h3>Sea Turtles</h3>
+                <p>Graceful travellers crossing vast ocean distances.</p>
+                <button>Explore Species <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="animal-card reveal" onclick="showAnimal('Blue Whale','The blue whale is the largest animal known to have lived on Earth. It feeds mainly on tiny shrimp-like animals called krill.')">
+            <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=800" alt="Whale">
+            <div class="animal-info">
+                <small>GENTLE GIANT</small>
+                <h3>Blue Whales</h3>
+                <p>The largest animals ever known to live on Earth.</p>
+                <button>Explore Species <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="animal-card reveal" onclick="showAnimal('Jellyfish','Jellyfish have soft, gelatinous bodies. Some species use bioluminescence to produce beautiful light displays.')">
+            <img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?w=800" alt="Jellyfish">
+            <div class="animal-info">
+                <small>DEEP SEA BEAUTY</small>
+                <h3>Jellyfish</h3>
+                <p>Transparent drifting creatures with fascinating forms.</p>
+                <button>Explore Species <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="animal-card reveal" onclick="showAnimal('Coral Reefs','Coral reefs are vibrant ecosystems created by tiny coral animals. They provide food and shelter to marine life.')">
+            <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=800" alt="Coral reef">
+            <div class="animal-info">
+                <small>UNDERWATER CITY</small>
+                <h3>Coral Reefs</h3>
+                <p>Colourful underwater ecosystems full of life.</p>
+                <button>Explore Species <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OCEAN ZONES -->
+
+<section class="zones" id="zones">
+
+    <div class="section-heading reveal">
+        <small>03 — JOURNEY INTO THE DEEP</small>
+        <h2>THE FIVE OCEAN <span style="color:#50f5ff">ZONES.</span></h2>
+        <p>Discover how the underwater environment changes with depth.</p>
+    </div>
+
+    <div class="zone-container">
+
+        <div class="zone reveal">
+            <div class="zone-icon"><i class="fas fa-sun"></i></div>
+            <div>
+                <h3>01. Sunlight Zone</h3>
+                <p>Sunlight reaches this region. It supports photosynthesis and abundant marine life.</p>
+                <div class="zone-depth">DEPTH: 0 – 200 METRES</div>
+            </div>
+        </div>
+
+        <div class="zone reveal">
+            <div class="zone-icon"><i class="fas fa-cloud-sun"></i></div>
+            <div>
+                <h3>02. Twilight Zone</h3>
+                <p>Light becomes very weak. Many creatures have special adaptations to survive.</p>
+                <div class="zone-depth">DEPTH: 200 – 1,000 METRES</div>
+            </div>
+        </div>
+
+        <div class="zone reveal">
+            <div class="zone-icon"><i class="fas fa-moon"></i></div>
+            <div>
+                <h3>03. Midnight Zone</h3>
+                <p>Complete darkness and enormous pressure. Some animals produce their own light.</p>
+                <div class="zone-depth">DEPTH: 1,000 – 4,000 METRES</div>
+            </div>
+        </div>
+
+        <div class="zone reveal">
+            <div class="zone-icon"><i class="fas fa-snowflake"></i></div>
+            <div>
+                <h3>04. Abyssal Zone</h3>
+                <p>A freezing environment with extremely high pressure and specialised organisms.</p>
+                <div class="zone-depth">DEPTH: 4,000 – 6,000 METRES</div>
+            </div>
+        </div>
+
+        <div class="zone reveal">
+            <div class="zone-icon"><i class="fas fa-mountain"></i></div>
+            <div>
+                <h3>05. Hadal Zone</h3>
+                <p>The deepest ocean trenches, where life survives under extraordinary pressure.</p>
+                <div class="zone-depth">DEPTH: 6,000 – 11,000 METRES</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OCEAN FACTS -->
+
+<section class="facts" id="facts">
+
+    <div class="section-heading reveal">
+        <small>04 — AMAZING DISCOVERIES</small>
+        <h2>THE OCEAN IS <span style="color:#50f5ff">FULL OF SURPRISES.</span></h2>
+    </div>
+
+    <div class="fact-card reveal">
+        <div class="fact-icon">🌊</div>
+        <h3 id="factTitle">Did You Know?</h3>
+
+        <p id="factText">
+            The Pacific Ocean is the largest ocean on Earth.
+        </p>
+
+        <button class="btn btn-primary" onclick="newFact()">
+            Discover Another Fact
+            <i class="fas fa-wand-magic-sparkles"></i>
+        </button>
+    </div>
+
+</section>
+
+<!-- CONSERVATION -->
+
+<section class="save" id="save">
+
+    <small style="color:#50f5ff;letter-spacing:5px">05 — OUR RESPONSIBILITY</small>
+
+    <h2>THE OCEAN NEEDS <span>US.</span></h2>
+
+    <p>
+        Plastic pollution, global warming and overfishing threaten
+        marine ecosystems. Protecting the ocean means protecting
+        the future of our planet. Reduce plastic waste, respect
+        marine wildlife and spread awareness.
+    </p>
+
+    <a href="#home" class="btn btn-primary">
+        Keep Exploring <i class="fas fa-arrow-up"></i>
+    </a>
+
+</section>
+
+<!-- ANIMATED WAVE -->
+
+<div class="wave-container">
+
+    <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,60 C150,120 350,0 600,60 C850,120 1050,0 1200,60 L1200,120 L0,120 Z" fill="#006d91"/>
+        <path d="M0,80 C150,20 350,120 600,80 C850,20 1050,120 1200,80 L1200,120 L0,120 Z" fill="#00bcd4"/>
+    </svg>
+
+    <svg class="wave second" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,60 C150,120 350,0 600,60 C850,120 1050,0 1200,60 L1200,120 L0,120 Z" fill="#008cff"/>
+    </svg>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">OCEAN<span>VERSE.</span></div>
+            <p>Explore the unknown. Discover the extraordinary.</p>
+            <p>Protect the beautiful blue planet.</p>
+        </div>
+
+        <div>
+            <h3>Follow The Ocean</h3>
+
+            <div class="socials">
+                <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 OCEANVERSE | Designed with 💙 for the ocean.
+    </div>
+
+</footer>
+
+<!-- ANIMAL POPUP -->
+
+<div class="modal" id="animalModal" onclick="closeOutside(event)">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <div style="font-size:40px">🌊</div>
+
+        <h2 id="modalTitle">Ocean Creature</h2>
+
+        <p id="modalText"></p>
+
+        <br>
+
+        <button class="btn btn-primary" onclick="closeModal()">Amazing!</button>
+
+    </div>
+
+</div>
+
+<script>
+
+// ====================================
+// 1. LOADING SCREEN
+// ====================================
+
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        document.getElementById("loader").classList.add("hide");
+    }, 1000);
+});
+
+
+// ====================================
+// 2. MOBILE NAVIGATION
+// ====================================
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+    });
+});
+
+
+// ====================================
+// 3. FLOATING BUBBLES
+// ====================================
+
+function createBubble() {
+
+    const bubble = document.createElement("div");
+
+    bubble.className = "bubble";
+
+    const size = Math.random() * 15 + 5;
+
+    bubble.style.width = size + "px";
+    bubble.style.height = size + "px";
+
+    bubble.style.left = Math.random() * 100 + "vw";
+
+    bubble.style.animationDuration =
+        (Math.random() * 8 + 7) + "s";
+
+    document.body.appendChild(bubble);
+
+    setTimeout(() => bubble.remove(), 16000);
+}
+
+setInterval(createBubble, 450);
+
+
+// ====================================
+// 4. FLOATING PARTICLES
+// ====================================
+
+function createParticle() {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "vw";
+
+    particle.style.bottom = Math.random() * 30 + "vh";
+
+    particle.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 10000);
+}
+
+setInterval(createParticle, 500);
+
+
+// ====================================
+// 5. CURSOR GLOW
+// ====================================
+
+const cursorGlow = document.getElementById("cursorGlow");
+
+if (window.matchMedia("(pointer:fine)").matches) {
+
+    document.addEventListener("mousemove", event => {
+
+        cursorGlow.style.left = event.clientX + "px";
+        cursorGlow.style.top = event.clientY + "px";
+
+    });
+
+} else {
+    cursorGlow.style.display = "none";
+}
+
+
+// ====================================
+// 6. 3D ANIMAL CARD EFFECT
+// ====================================
+
+document.querySelectorAll(".animal-card").forEach(card => {
+
+    card.addEventListener("mousemove", event => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const rotateX = ((y / rect.height) - .5) * -12;
+        const rotateY = ((x / rect.width) - .5) * 12;
+
+        card.style.transform =
+            `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform =
+            "perspective(900px) rotateX(0) rotateY(0) scale(1)";
+
+    });
+
+});
+
+
+// ====================================
+// 7. ANIMAL INFORMATION POPUP
+// ====================================
+
+function showAnimal(name, description) {
+
+    document.getElementById("modalTitle").innerText = name;
+
+    document.getElementById("modalText").innerText = description;
+
+    document.getElementById("animalModal").classList.add("active");
+
+}
+
+function closeModal() {
+
+    document.getElementById("animalModal").classList.remove("active");
+
+}
+
+function closeOutside(event) {
+
+    if (event.target.id === "animalModal") {
+        closeModal();
+    }
+
+}
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+});
+
+
+// ====================================
+// 8. RANDOM OCEAN FACT GENERATOR
+// ====================================
+
+const oceanFacts = [
+
+    "The Pacific Ocean is the largest and deepest ocean on Earth.",
+
+    "An octopus has three hearts and blue blood.",
+
+    "Blue whales can reach around 30 metres in length.",
+
+    "Some ocean creatures produce their own light through bioluminescence.",
+
+    "The Mariana Trench is the deepest known ocean trench.",
+
+    "Coral reefs support approximately 25% of known marine species.",
+
+    "Sea turtles can travel thousands of kilometres during migration.",
+
+    "Phytoplankton in the ocean produce a significant share of Earth's oxygen.",
+
+    "The ocean absorbs a large amount of excess heat from global warming.",
+
+    "Some jellyfish species have existed for hundreds of millions of years."
+
+];
+
+let lastFact = -1;
+
+function newFact() {
+
+    let index;
+
+    do {
+        index = Math.floor(Math.random() * oceanFacts.length);
+    } while (index === lastFact);
+
+    lastFact = index;
+
+    const factText = document.getElementById("factText");
+
+    factText.style.opacity = 0;
+
+    setTimeout(() => {
+
+        factText.innerText = oceanFacts[index];
+
+        factText.style.opacity = 1;
+
+    }, 250);
+
+}
+
+
+// ====================================
+// 9. SCROLL REVEAL ANIMATION
+// ====================================
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+// ====================================
+// 10. NAVBAR SCROLL EFFECT
+// ====================================
+
+window.addEventListener("scroll", () => {
+
+    const navbar = document.getElementById("navbar");
+
+    if (window.scrollY > 100) {
+
+        navbar.style.background = "rgba(0,12,30,.95)";
+
+        navbar.style.boxShadow = "0 10px 30px #0005";
+
+    } else {
+
+        navbar.style.background = "rgba(0,20,40,.7)";
+
+        navbar.style.boxShadow = "none";
+
+    }
+
+});
+
+
+// ====================================
+// 11. HERO PARALLAX EFFECT
+// ====================================
+
+const hero = document.querySelector(".hero");
+
+window.addEventListener("scroll", () => {
+
+    if (window.innerWidth > 700 && window.scrollY < window.innerHeight) {
+
+        hero.style.backgroundPosition =
+            `center ${window.scrollY * 0.25}px`;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
